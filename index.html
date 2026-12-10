@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino para a prova de assistente operacional</title>
+<meta name="claude:search" content="App de estudo para a prova de conhecimentos de assistente operacional (pessoal não docente, ação educativa). Tem resumos da legislação, treino por tema com explicações, exame simulado de uma hora com nota de 0 a 20 e casos práticos com respostas-modelo. Visual de sala de aula: caderno quadriculado, quadro de giz, lápis de cor e blocos de letras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carinhoso e encorajador, como uma sala de jardim de infância bem arrumada.
+   IDEA: o caderno quadriculado da escola, com o quadro de giz no topo e lápis de cor a marcar o progresso.
+   PICTURE: cena desenhada de sala de aula (quadro, blocos ABC, lápis, régua, maçã) no cabeçalho.
+   COLOUR and TYPE: papel branco com quadrícula azul, amarelo-lápis, azul-céu, vermelho-tomate, verde-quadro; Fredoka + Nunito.
+   LAYOUT: coluna única até 880px, separadores como etiquetas de dossiê, tudo empilha no telemóvel. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#18302a);--grid:light-dark(#dbe9f7,#22403a);--ink:light-dark(#22303c,#f3efe3);--mut:light-dark(#5d6b78,#b9c7bf);--card:light-dark(#ffffff,#1f3a33);--line:light-dark(#e3e8ee,#2f5148);--yel:#ffc83d;--sky:light-dark(#2f80d1,#7cc0ff);--sky2:light-dark(#e5f1fc,#21485a);--red:light-dark(#e2553b,#ff8f78);--red2:light-dark(#fdebe6,#4a2a24);--grn:light-dark(#2f8f57,#7fdca4);--grn2:light-dark(#e5f5ec,#1f4a36);--board:#24463d;--chalk:#f4f1e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0;font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--board);color:var(--chalk);border-bottom:10px solid #b9804a;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;padding-top:26px;padding-bottom:22px}
+.hero h1{font-size:clamp(28px,5vw,44px);color:#fff}
+.hero p{margin:10px 0 0;color:#d9e4dc;max-width:46ch}
+.hero .who{display:inline-block;background:var(--yel);color:#3a2b00;font:600 14px Fredoka,sans-serif;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:380px;margin:0 auto}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<span class="who">Pessoal não docente · Câmara de Matosinhos</span>
+<h1>Treino para a prova de assistente operacional</h1>
+<p>Prova escrita de 1 hora, sem consulta. Lê os resumos, treina por tema e faz o exame simulado com o relógio a contar.</p>
+</div>
+<svg class="scene" viewBox="0 0 360 220" role="img" aria-label="Sala de aula: blocos de letras, lápis, régua e maçã">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="180" cy="206" rx="170" ry="10" fill="#000" opacity=".18"/>
+<g font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle">
+<g transform="translate(24,118)"><rect width="78" height="78" rx="10" fill="#e2553b"/><rect width="78" height="78" rx="10" fill="url(#gd)"/><rect x="8" y="8" width="62" height="62" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="39" y="56" font-size="46" fill="#fff">A</text></g>
+<g transform="translate(108,118)"><rect width="78" height="78" rx="10" fill="#2f80d1"/><rect width="78" height="78" rx="10" fill="url(#gd)"/><rect x="8" y="8" width="62" height="62" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="39" y="56" font-size="46" fill="#fff">B</text></g>
+<g transform="translate(66,40)"><rect width="78" height="78" rx="10" fill="#ffc83d"/><rect width="78" height="78" rx="10" fill="url(#gd)"/><rect x="8" y="8" width="62" height="62" rx="7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="39" y="56" font-size="46" fill="#7a4d00">C</text></g>
+</g>
+<g transform="translate(200,182) rotate(-28)">
+<rect x="0" y="0" width="128" height="18" rx="3" fill="#ffc83d"/><rect x="0" y="0" width="128" height="6" fill="#fff" opacity=".35"/>
+<rect x="-14" y="0" width="16" height="18" rx="3" fill="#f2a0b4"/><rect x="0" y="0" width="7" height="18" fill="#c9cdd2"/>
+<path d="M128 0 L152 9 L128 18 Z" fill="#f3d3a6"/><path d="M144 6 L152 9 L144 12 Z" fill="#22303c"/></g>
+<g transform="translate(212,196) rotate(-6)"><rect width="140" height="16" rx="3" fill="#9fd3a9"/><g stroke="#2f6b45" stroke-width="2">
+<line x1="10" y1="0" x2="10" y2="8"/><line x1="24" y1="0" x2="24" y2="5"/><line x1="38" y1="0" x2="38" y2="8"/><line x1="52" y1="0" x2="52" y2="5"/><line x1="66" y1="0" x2="66" y2="8"/><line x1="80" y1="0" x2="80" y2="5"/><line x1="94" y1="0" x2="94" y2="8"/><line x1="108" y1="0" x2="108" y2="5"/><line x1="122" y1="0" x2="122" y2="8"/></g></g>
+<g transform="translate(268,70)"><path d="M30 16 C10 6 -6 26 2 52 C8 72 22 80 30 74 C38 80 52 72 58 52 C66 26 50 6 30 16 Z" fill="#e2553b"/><path d="M14 30 C12 40 14 50 18 56" stroke="#fff" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 16 C30 8 33 2 36 -2" stroke="#7a4d22" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M34 6 C44 -2 54 2 56 6 C48 12 40 12 34 6 Z" fill="#5fbf7a"/></g>
+<g fill="#f4f1e6" opacity=".7" font-family="Fredoka,sans-serif" font-size="18"><text x="182" y="40">1 + 1 = 2</text><text x="190" y="72">a e i o u</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);box-shadow:0 4px 10px -8px rgba(0,0,0,.25)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px}
+nav button{flex:none;border:2px solid var(--line);border-bottom:0;background:var(--card);padding:10px 16px;min-height:46px;color:var(--mut);border-radius:12px 12px 0 0;font:600 16px Fredoka,sans-serif}
+nav button[aria-selected=true]{background:var(--yel);border-color:var(--yel);color:#3a2b00}
+</style>
+<nav><div class="wrap" role="tablist">
+<button role="tab" data-v="inicio" aria-selected="true">Início</button>
+<button role="tab" data-v="treino">Treino</button>
+<button role="tab" data-v="exame">Exame simulado</button>
+<button role="tab" data-v="desenv">Casos práticos</button>
+<button role="tab" data-v="resumos">Resumos</button>
+</div></nav>
+
+<style>
+main{padding:26px 0 70px}
+.view{display:none}.view.on{display:block}
+.sheet{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 6px 0 var(--line)}
+.btn{border:0;background:var(--sky);color:#fff;border-radius:14px;padding:12px 20px;min-height:48px;font:600 17px Fredoka,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+:root .btn{color:light-dark(#fff,#0d1f2b)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn.sec{background:var(--card);color:var(--sky);border:2px solid var(--sky);box-shadow:none}
+.btn.yel{background:var(--yel);color:#3a2b00}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.stat div{border-radius:16px;padding:14px;color:#22303c}
+.stat div:nth-child(1){background:#ffe6a3}.stat div:nth-child(2){background:#cfe6fb}.stat div:nth-child(3){background:#fcd5cc}
+.stat b{display:block;font:700 clamp(28px,5vw,40px)/1 Fredoka,sans-serif}
+.stat span{font-size:14px}
+.tema{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:2px dashed var(--line)}
+.tema h3{font-size:18px}.tema small{color:var(--mut);display:block;font-size:14px}
+.pencil{grid-column:1/-1;height:16px;background:var(--sky2);border-radius:8px 0 0 8px;position:relative;margin-right:14px}
+.pencil i{display:block;height:100%;border-radius:8px 0 0 8px;background:var(--c,var(--yel));position:relative;min-width:10px}
+.pencil i::after{content:"";position:absolute;right:-14px;top:0;border-left:14px solid #f3d3a6;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.pencil::after{content:"";position:absolute;right:-14px;top:0;border-left:14px solid var(--sky2);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.note{font-size:14px;color:var(--mut);margin-top:22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 6px;padding:0;list-style:none}
+.steps li{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.steps b{font:700 22px Fredoka,sans-serif;color:var(--red);display:block}
+@media(max-width:600px){.steps,.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><div class="wrap">
+
+<section class="view on" id="v-inicio">
+<div class="sheet">
+<h2 style="font-size:28px">Plano até sábado</h2>
+<ol class="steps">
+<li><b>1</b>Lê o resumo de um tema.</li>
+<li><b>2</b>Treina esse tema até acertar quase tudo.</li>
+<li><b>3</b>Na véspera, faz o exame simulado com 1 hora no relógio.</li>
+</ol>
+<div class="stat"><div><b id="sResp">0</b><span>respostas dadas</span></div><div><b id="sPct">–</b><span>de acertos</span></div><div><b id="sErr">0</b><span>erros para rever</span></div></div>
+<div class="row"><button class="btn yel" data-go="exame">Começar exame simulado</button><button class="btn sec" id="revErr">Rever erros</button></div>
+</div>
+<h2 style="font-size:24px;margin:30px 0 6px">Progresso por tema</h2>
+<div id="temaList"></div>
+<p class="note">Feito a partir do aviso da oferta OE202607/0673 (5 assistentes operacionais, Unidade de Pessoal Não Docente). Classificação final: prova de conhecimentos 70% + entrevista 30%, com avaliação psicológica Apto/Não Apto. As perguntas são de treino, escritas a partir da legislação indicada; não são perguntas oficiais da Câmara. Legislação conferida em dezembro de 2026.</p>
+</section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:12px}
+.tag{display:inline-block;background:var(--sky2);color:var(--sky);font-weight:800;border-radius:999px;padding:3px 12px;font-size:13px}
+.qtext{font:600 clamp(20px,3vw,24px)/1.3 Fredoka,sans-serif;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;min-height:54px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--sky);transform:translateX(3px)}
+.opt .l{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 17px Fredoka,sans-serif;color:#fff}
+.opt:nth-child(1) .l{background:#e2553b}.opt:nth-child(2) .l{background:#2f80d1}.opt:nth-child(3) .l{background:#e3a400}.opt:nth-child(4) .l{background:#2f8f57}
+.opt.ok{border-color:var(--grn);background:var(--grn2)}
+.opt.bad{border-color:var(--red);background:var(--red2)}
+.opt.pick{border-color:var(--sky);background:var(--sky2)}
+.exp{margin-top:16px;padding:14px 16px;border-radius:14px;background:#fff7d6;color:#3a3000;border:2px dashed #e3b400}
+.exp b{display:block;margin-bottom:4px;font-family:Fredoka,sans-serif;font-size:18px}
+.exp.good b{color:#1f7a45}.exp.bad b{color:#c23d24}
+.pick-tema{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.chip.on{border-color:var(--sky);background:var(--sky);color:#fff}
+.timer{font:700 24px/1 Fredoka,sans-serif;color:var(--sky);font-variant-numeric:tabular-nums;background:var(--sky2);padding:6px 12px;border-radius:12px}
+.timer.low{color:var(--red);background:var(--red2)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.dots button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Fredoka,sans-serif}
+.dots button.done{background:var(--yel);border-color:var(--yel);color:#3a2b00}
+.dots button.cur{outline:3px solid var(--sky);outline-offset:1px}
+.result{text-align:center;padding:10px 0 20px}
+.badge{width:170px;height:170px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:var(--yel);color:#3a2b00;box-shadow:0 0 0 10px var(--card),0 0 0 14px var(--yel)}
+.badge b{font:700 54px/1 Fredoka,sans-serif}
+.badge span{display:block;font-size:14px;font-weight:800}
+.rev{border-bottom:2px dashed var(--line);padding:14px 0}
+.rev p{margin:4px 0}
+.small{font-size:14px;color:var(--mut)}
+</style>
+
+<section class="view" id="v-treino">
+<h2 style="font-size:28px">Treino por tema</h2>
+<p class="small" style="margin:6px 0 0">Escolhe um ou mais temas. A explicação aparece logo a seguir à resposta.</p>
+<div class="pick-tema" id="treinoTemas"></div>
+<div class="sheet" id="treinoBox"></div>
+</section>
+
+<section class="view" id="v-exame">
+<h2 style="font-size:28px;margin-bottom:12px">Exame simulado</h2>
+<div id="exameBox"></div>
+</section>
+
+<style>
+details{border-bottom:2px dashed var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:800;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:32px;height:32px;border-radius:50%;background:var(--yel);color:#3a2b00;display:grid;place-items:center;font:700 22px/1 Fredoka,sans-serif}
+details[open]>summary::after{content:"−"}
+.body{padding:0 0 18px}
+.body ul{padding-left:22px;margin:6px 0 14px}
+.body li{margin:6px 0}
+.body li::marker{color:var(--red)}
+.modelo{background:var(--grn2);border-radius:14px;padding:12px 16px;margin-top:8px}
+.law{font-size:14px;color:var(--mut);font-weight:600;display:block}
+textarea{width:100%;min-height:120px;font:16px/1.5 Nunito,sans-serif;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.inner{border:0}.inner summary{color:var(--grn)}
+</style>
+
+<section class="view" id="v-desenv">
+<h2 style="font-size:28px">Casos práticos</h2>
+<p class="small">A prova pode ter perguntas de resposta escrita. Escreve primeiro a tua resposta e só depois abre a resposta-modelo. Conta: os passos certos, pela ordem certa, e saber a quem comunicar.</p>
+<div class="sheet" id="desList"></div>
+</section>
+
+<section class="view" id="v-resumos">
+<h2 style="font-size:28px">Resumos da matéria</h2>
+<p class="small">A legislação do aviso, tema a tema, com o essencial para decorar.</p>
+<div class="sheet" id="resList"></div>
+</section>
+
+</div></main>
+
+<script>
+{
+const TEMAS={
+func:"Funções do assistente operacional",
+cpa:"Código do Procedimento Administrativo",
+ltfp:"Lei Geral do Trabalho em Funções Públicas",
+desc:"Descentralização e rácios do pessoal",
+etica:"Código de Conduta e Ética de Matosinhos",
+cdc:"Convenção sobre os Direitos da Criança",
+lpcjp:"Crianças e Jovens em Perigo",
+aec:"AEC, CAF e AAAF",
+incl:"Educação inclusiva",
+diab:"Diabetes tipo 1 na escola",
+perfil:"Perfil dos Alunos",
+cfae:"Centros de Formação (CFAE)"
+};
+const COR=["#ffc83d","#2f80d1","#e2553b","#2f8f57","#9b6bd3","#f08a3c"];
+
+const Q=[
+// Funções (aviso)
+["func","Segundo o aviso do concurso, qual destas tarefas faz parte das funções do posto?",["Lecionar aulas de substituição","Controlar entradas e saídas e atender visitantes","Avaliar os alunos no fim do período","Elaborar o projeto educativo"],1,"O aviso inclui atender visitantes, controlar entradas e saídas e cooperar nas atividades de segurança."],
+["func","No apoio à ação social escolar, o assistente operacional colabora em:",["Refeições, fruta escolar e leite escolar","Atribuição de escalões","Matrículas dos alunos","Contratação de professores"],0,"O aviso refere o apoio à ação social escolar: refeições, fruta e leite escolar."],
+["func","Se um aluno se magoar e precisar de cuidados médicos, o assistente operacional pode:",["Esperar que os pais venham buscá-lo, sem fazer nada","Prestar primeiros socorros e, se necessário, acompanhar o aluno à unidade de saúde","Dar-lhe um medicamento que tenha na mala","Mandá-lo para casa sozinho"],1,"O aviso inclui prestar primeiros socorros e acompanhar alunos a unidades de saúde quando necessário."],
+["func","Qual destas tarefas NÃO cabe ao assistente operacional?",["Limpeza, conservação e arrumação das instalações e do material","Apoio às atividades de enriquecimento curricular","Atender o telefone e transmitir mensagens","Decidir a retenção de um aluno"],3,"A avaliação e a retenção dos alunos são decisões dos docentes e dos órgãos pedagógicos."],
+// CPA
+["cpa","Que diploma aprova o Código do Procedimento Administrativo (CPA)?",["Decreto-Lei n.º 4/2015, de 7 de janeiro","Lei n.º 35/2014, de 20 de junho","Decreto-Lei n.º 21/2019, de 30 de janeiro","Lei n.º 147/99, de 1 de setembro"],0,"O CPA em vigor foi aprovado pelo Decreto-Lei n.º 4/2015, de 7 de janeiro."],
+["cpa","Segundo o princípio da legalidade, os órgãos da Administração Pública devem atuar:",["De acordo com a vontade do superior hierárquico","Em obediência à lei e ao direito, dentro dos limites dos seus poderes","Segundo o que for mais rápido para o cidadão","Conforme os costumes do serviço"],1,"Artigo 3.º do CPA."],
+["cpa","Tratar todos os cidadãos da mesma forma, sem privilegiar nem prejudicar ninguém pela sua origem, sexo, religião ou situação económica, é o princípio da:",["Proporcionalidade","Igualdade","Boa-fé","Gratuitidade"],1,"Princípio da igualdade, artigo 6.º do CPA."],
+["cpa","Na falta de prazo especial, qual é o prazo geral para os atos a praticar no procedimento administrativo?",["5 dias","10 dias","15 dias","30 dias"],1,"Artigo 86.º do CPA: 10 dias."],
+["cpa","Na contagem dos prazos do procedimento administrativo:",["Conta-se o dia em que ocorreu o evento","O prazo corre também aos sábados, domingos e feriados","Não se inclui o dia do evento e o prazo suspende-se aos sábados, domingos e feriados","O prazo conta-se sempre em meses"],2,"Artigo 87.º do CPA, alíneas b) e c)."],
+["cpa","Em regra, em quanto tempo deve ser decidido um procedimento de iniciativa particular?",["30 dias","60 dias, prorrogável em casos excecionais até 90 dias","120 dias","1 ano"],1,"Artigo 128.º do CPA, na redação em vigor desde 2023: 60 dias, prorrogável até ao máximo de 90 dias em circunstâncias excecionais fundamentadas."],
+["cpa","Um trabalhador tem de tratar um processo em que é interessado o seu cônjuge. Deve:",["Tratar com especial rigor","Pedir opinião a um colega","Declarar-se impedido e comunicar de imediato ao superior","Decidir depressa para não atrasar"],2,"Artigo 69.º do CPA (impedimentos). O Código de Conduta de Matosinhos remete para este artigo."],
+["cpa","Qual é o prazo para apresentar uma reclamação de um ato administrativo, se a lei não fixar outro?",["5 dias","10 dias","15 dias","30 dias"],2,"Artigo 191.º, n.º 3, do CPA: 15 dias."],
+["cpa","O recurso hierárquico necessário deve ser interposto, em regra, no prazo de:",["10 dias","15 dias","30 dias","90 dias"],2,"Artigo 193.º, n.º 2, do CPA: 30 dias."],
+["cpa","Na audiência dos interessados, o prazo dado para se pronunciarem não pode ser inferior a:",["5 dias","10 dias","15 dias","20 dias"],1,"Artigo 122.º, n.º 1, do CPA: prazo não inferior a 10 dias."],
+["cpa","A reclamação é dirigida a quem?",["Ao autor do ato","Ao tribunal","Ao superior hierárquico do autor","Ao Provedor de Justiça"],0,"Na reclamação (art. 191.º) pede-se ao próprio autor que reveja o ato; no recurso hierárquico (art. 193.º) recorre-se para o superior."],
+// LTFP
+["ltfp","A carreira de assistente operacional corresponde a que grau de complexidade funcional?",["Grau 1","Grau 2","Grau 3","Grau 4"],0,"LTFP: assistente operacional grau 1, assistente técnico grau 2, técnico superior grau 3. O aviso indica grau de complexidade 1."],
+["ltfp","Quais são as três carreiras gerais da Administração Pública?",["Técnico superior, assistente técnico e assistente operacional","Dirigente, técnico e auxiliar","Técnico superior, coordenador e auxiliar","Assistente operacional, encarregado e chefe"],0,"Artigo 88.º da LTFP."],
+["ltfp","Qual é o período normal de trabalho na Administração Pública?",["8 horas por dia e 40 por semana","7 horas por dia e 35 por semana","6 horas por dia e 30 por semana","7 horas por dia e 40 por semana"],1,"Artigo 105.º da LTFP (35 horas desde a Lei n.º 18/2016)."],
+["ltfp","Quais são as modalidades de vínculo de emprego público?",["Contrato de trabalho em funções públicas, nomeação e comissão de serviço","Contrato a termo, avença e estágio","Nomeação, prestação de serviços e bolsa","Contrato individual, recibo verde e nomeação"],0,"Artigo 6.º, n.º 3, da LTFP. O concurso é para contrato de trabalho em funções públicas por tempo indeterminado."],
+["ltfp","Cumprir as ordens dos legítimos superiores hierárquicos, dadas em objeto de serviço e com a forma legal, é o dever de:",["Zelo","Lealdade","Obediência","Correção"],2,"Artigo 73.º da LTFP: dever de obediência."],
+["ltfp","Tratar com respeito os utentes, os colegas e os superiores hierárquicos é o dever de:",["Correção","Isenção","Informação","Assiduidade"],0,"Artigo 73.º da LTFP: dever de correção."],
+["ltfp","Não retirar vantagens, diretas ou indiretas, das funções que exerce é o dever de:",["Zelo","Isenção","Pontualidade","Obediência"],1,"Artigo 73.º da LTFP: dever de isenção."],
+["ltfp","Conhecer e aplicar as normas e instruções do serviço e aperfeiçoar os seus conhecimentos é o dever de:",["Zelo","Lealdade","Correção","Informação"],0,"Artigo 73.º da LTFP: dever de zelo."],
+["ltfp","Qual destas NÃO é uma sanção disciplinar prevista na LTFP?",["Repreensão escrita","Multa","Suspensão","Transferência de concelho"],3,"Artigo 180.º da LTFP: repreensão escrita, multa, suspensão, despedimento disciplinar ou demissão; para dirigentes, cessação da comissão de serviço."],
+["ltfp","Qual é a sanção disciplinar mais leve?",["Multa","Repreensão escrita","Suspensão","Advertência verbal"],1,"Artigo 181.º: a repreensão escrita é um mero reparo pela irregularidade praticada."],
+["ltfp","A sanção de suspensão varia entre:",["1 e 10 dias","20 e 90 dias por infração, no máximo 240 dias por ano","6 meses e 1 ano","30 e 365 dias"],1,"Artigo 181.º, n.º 4, da LTFP."],
+["ltfp","No contrato por tempo indeterminado, qual é o período experimental de um assistente operacional?",["30 dias","90 dias","180 dias","240 dias"],1,"Artigo 49.º da LTFP: 90 dias para assistente operacional; 180 dias para assistente técnico; 240 dias para técnico superior (podem ser reduzidos por acordo coletivo)."],
+["ltfp","Em regra, a infração disciplinar prescreve:",["6 meses após a prática","1 ano após a prática","3 anos após a prática","Nunca prescreve"],1,"Artigo 178.º, n.º 1, da LTFP: um ano sobre a prática, salvo se também for crime."],
+["ltfp","Depois de um superior saber da infração, em que prazo tem de ser instaurado o procedimento disciplinar?",["10 dias","30 dias","60 dias","1 ano"],2,"Artigo 178.º, n.º 2, da LTFP: o direito de instaurar o procedimento prescreve 60 dias após o conhecimento por qualquer superior hierárquico."],
+["ltfp","Qual é o período anual de férias na Administração Pública?",["20 dias úteis","22 dias úteis, mais 1 dia por cada 10 anos de serviço","25 dias úteis para todos","30 dias seguidos"],1,"Artigo 126.º da LTFP: 22 dias úteis, mais 1 dia útil por cada 10 anos de serviço efetivamente prestado."],
+// Descentralização
+["desc","O Decreto-Lei n.º 21/2019 trata de:",["Transferência de competências para os municípios no domínio da educação","Educação inclusiva","Proteção de crianças em perigo","Formação contínua de professores"],0,"DL 21/2019, de 30 de janeiro."],
+["desc","Desde o DL 21/2019, quem recruta, seleciona e gere o pessoal não docente das escolas públicas?",["O Ministério da Educação","A Câmara Municipal","A Junta de Freguesia","A associação de pais"],1,"Artigo 42.º: o pessoal não docente passa para o mapa de pessoal do município. Por isso o concurso é da Câmara."],
+["desc","No dia a dia, quem exerce o poder de direção sobre o pessoal não docente (horário, distribuição de serviço)?",["O presidente da junta","O diretor do agrupamento de escolas","O vereador da educação","A associação de pais"],1,"Artigo 44.º do DL 21/2019."],
+["desc","Que sanção disciplinar pode o diretor do agrupamento aplicar ao pessoal não docente?",["Qualquer sanção","Apenas penas inferiores a multa (repreensão escrita)","Suspensão","Despedimento"],1,"Artigo 44.º do DL 21/2019: pena inferior a multa. As restantes cabem à Câmara."],
+["desc","Que contributos dá o diretor do agrupamento ao presidente da Câmara sobre o pessoal não docente?",["Proposta do mapa de férias e elementos para a avaliação de desempenho","O valor do salário","A abertura de concursos","A escolha do sindicato"],0,"Artigo 44.º, n.º 2, do DL 21/2019."],
+["desc","A carta educativa deve ser obrigatoriamente revista:",["Todos os anos","De 5 em 5 anos","De 10 em 10 anos","Só quando o Governo mandar"],2,"DL 21/2019, artigo 15.º: revisão obrigatória de 10 em 10 anos."],
+["desc","O Conselho Municipal de Educação é:",["Um órgão consultivo presidido pelo presidente da Câmara","Um órgão de gestão das escolas presidido pelo diretor","Um sindicato de professores","Um tribunal administrativo"],0,"Artigos 55.º e 57.º do DL 21/2019."],
+["desc","A Portaria n.º 272-A/2017 regula:",["Os critérios e a fórmula de cálculo da dotação máxima de referência do pessoal não docente","As atividades de enriquecimento curricular","O estatuto do aluno","O apoio a alunos com diabetes"],0,"Portaria 272-A/2017, de 13 de setembro."],
+["desc","Na educação pré-escolar, o rácio de assistentes operacionais é de:",["1 por escola","1 por cada grupo de crianças constituído em sala","1 por cada 40 crianças","2 por sala"],1,"Portaria 272-A/2017."],
+["desc","Para cada residência escolar, a Portaria 272-A/2017 (alterada em 2021) prevê:",["1 assistente operacional","5 assistentes operacionais, mais 1 por cada 30 alunos residentes","2 assistentes operacionais por piso","10 assistentes operacionais"],1,"Alteração de 2021 à Portaria 272-A/2017."],
+// Ética
+["etica","O Código de Conduta e Ética do Município de Matosinhos foi publicado como:",["Regulamento n.º 650/2026","Despacho n.º 6478/2017","Portaria n.º 644-A/2015","Lei n.º 93/2021"],0,"Regulamento n.º 650/2026, Diário da República, 2.ª série, n.º 101, de 26 de maio de 2026."],
+["etica","Segundo o Código, compromete a imparcialidade aceitar ofertas de valor igual ou superior a:",["50 euros","100 euros","150 euros","500 euros"],2,"Artigo 30.º."],
+["etica","As ofertas acima do limite devem ser entregues para registo no prazo de:",["2 dias úteis","5 dias úteis","10 dias","30 dias"],0,"Artigo 30.º."],
+["etica","Um trabalhador quer dar uma entrevista a um jornal sobre o serviço. Segundo o Código:",["Pode falar livremente","Precisa de autorização prévia do Município","Só tem de avisar um colega","Pode, se for fora do horário"],1,"Artigo 22.º."],
+["etica","Ter um segundo trabalho, pago ou não:",["É sempre proibido","É livre","Exige autorização prévia (acumulação de funções)","Só tem de ser comunicado no fim do ano"],2,"Artigo 29.º."],
+["etica","O dever de sigilo sobre o que se soube no serviço:",["Acaba quando o trabalhador sai da Câmara","Mantém-se depois de terminar a relação de trabalho","Só se aplica a dirigentes","Só se aplica a dados de saúde"],1,"Artigo 16.º."],
+["etica","Quem souber de uma irregularidade ou suspeita de crime deve:",["Ignorar, se não for do seu serviço","Comunicar ao superior ou pelo canal de denúncia interno","Publicar nas redes sociais","Resolver sozinho"],1,"Artigos 19.º e 41.º (canal interno da Lei n.º 93/2021, que protege o denunciante)."],
+["etica","As sanções pela violação do Código são as previstas:",["Só no Código Penal","No artigo 180.º da LTFP","No CPA","No regulamento da escola"],1,"Artigo 40.º, sem prejuízo de responsabilidade penal ou civil."],
+["etica","Comportamentos indesejados que afetam a dignidade e criam um ambiente hostil ou humilhante são:",["Conflito de interesses","Assédio","Acumulação de funções","Abuso de confiança"],1,"Artigo 31.º (assédio moral ou sexual)."],
+["etica","O Código deve ser revisto ordinariamente:",["Todos os anos","De 3 em 3 anos","De 5 em 5 anos","De 10 em 10 anos"],1,"Artigo 46.º."],
+["etica","A quem se aplica o Código de Conduta e Ética de Matosinhos?",["Só aos dirigentes","A todos os colaboradores, incluindo estagiários e prestadores de serviços","Só aos eleitos","Só aos munícipes"],1,"Artigos 3.º e 4.º."],
+// CDC
+["cdc","Para a Convenção sobre os Direitos da Criança, criança é:",["Quem tem menos de 12 anos","Todo o ser humano com menos de 18 anos, salvo se a lei nacional fixar a maioridade mais cedo","Todo o aluno da escolaridade obrigatória","Quem tem menos de 16 anos"],1,"Artigo 1.º da Convenção."],
+["cdc","A Convenção foi adotada pela Assembleia Geral da ONU em:",["10 de dezembro de 1948","20 de novembro de 1989","1 de junho de 1990","25 de abril de 1974"],1,"Adotada a 20 de novembro de 1989; Portugal ratificou-a a 21 de setembro de 1990."],
+["cdc","Quando ratificou Portugal a Convenção?",["Em 1975","Em 21 de setembro de 1990","Em 1999","Em 2015"],1,"Depósito do instrumento de ratificação a 21 de setembro de 1990."],
+["cdc","Em todas as decisões relativas a crianças, deve ter-se primacialmente em conta:",["O interesse dos pais","O interesse superior da criança","O interesse da escola","A opinião do professor"],1,"Artigo 3.º."],
+["cdc","O direito de a criança exprimir a sua opinião sobre o que lhe diz respeito está no artigo:",["2.º","6.º","12.º","31.º"],2,"Artigo 12.º."],
+["cdc","O direito ao repouso, aos tempos livres e a brincar está no artigo:",["19.º","28.º","31.º","40.º"],2,"Artigo 31.º."],
+["cdc","Qual destes é um dos quatro princípios gerais da Convenção?",["Não discriminação","Ensino privado obrigatório","Prevalência da opinião dos pais","Transportes gratuitos"],0,"Princípios gerais: não discriminação (2.º), interesse superior (3.º), vida e desenvolvimento (6.º), opinião (12.º)."],
+["cdc","Quantos artigos tem a Convenção sobre os Direitos da Criança?",["30","54","75","100"],1,"A Convenção tem 54 artigos."],
+["cdc","A 20 de novembro assinala-se:",["O Dia Mundial da Criança","O Dia dos Direitos da Criança, data da adoção da Convenção","O Dia do Professor","O início do ano letivo"],1,"O Dia Mundial da Criança, em Portugal, é a 1 de junho; a 20 de novembro assinala-se a adoção da Convenção."],
+// LPCJP
+["lpcjp","A Lei de Proteção de Crianças e Jovens em Perigo é a:",["Lei n.º 147/99, de 1 de setembro","Lei n.º 51/2012","Lei n.º 35/2014","Lei n.º 93/2021"],0,"Lei n.º 147/99 (LPCJP)."],
+["lpcjp","Para a LPCJP, criança ou jovem é:",["Quem tem menos de 12 anos","Quem tem menos de 18 anos, ou menos de 21 se pedir a continuação da intervenção iniciada antes dos 18","Quem frequenta a escola","Quem tem menos de 16 anos"],1,"Artigo 5.º. Pode ir até aos 25 anos em certos processos educativos ou de formação."],
+["lpcjp","A intervenção segue o princípio da subsidiariedade. Qual é a ordem correta?",["Tribunais, CPCJ, escola","Entidades com competência em infância e juventude (ex.: escola), CPCJ, tribunais","CPCJ, polícia, escola","Escola, tribunais, CPCJ"],1,"Artigo 4.º."],
+["lpcjp","Um assistente operacional desconfia que um aluno é maltratado em casa. O primeiro passo correto é:",["Confrontar os pais à porta da escola","Não fazer nada sem provas","Comunicar de imediato ao educador/professor e à direção, para a escola agir e sinalizar à CPCJ se for preciso","Contar aos colegas"],2,"A escola é a primeira entidade a intervir. Qualquer pessoa pode comunicar uma situação de perigo à CPCJ, às autoridades policiais ou ao Ministério Público."],
+["lpcjp","Para a CPCJ poder intervir é necessário:",["Só uma decisão do tribunal","O consentimento dos pais e a não oposição da criança com 12 ou mais anos","Só a autorização da escola","Nada"],1,"Artigos 9.º e 10.º."],
+["lpcjp","Qual destas é uma medida de promoção e proteção prevista na lei?",["Apoio junto dos pais","Expulsão escolar","Multa aos pais","Mudança de turma"],0,"Artigo 35.º."],
+["lpcjp","Intervir logo que a situação de perigo é conhecida é o princípio da:",["Intervenção precoce","Privacidade","Prevalência da família","Proporcionalidade"],0,"Artigo 4.º."],
+["lpcjp","Qual destas situações é considerada perigo para a criança?",["Ter más notas","Estar exposta a violência doméstica","Faltar a uma AEC","Não querer comer a sopa"],1,"Artigo 3.º."],
+["lpcjp","As medidas de colocação são:",["Apoio junto dos pais e apoio junto de outro familiar","Acolhimento familiar e acolhimento residencial","Apoio para autonomia de vida","Confiança a pessoa idónea"],1,"Artigo 35.º: acolhimento familiar e acolhimento residencial são medidas de colocação; as outras são executadas no meio natural de vida."],
+// AEC
+["aec","As AEC (atividades de enriquecimento curricular) destinam-se a:",["Educação pré-escolar","1.º ciclo do ensino básico","3.º ciclo","Secundário"],1,"Portaria 644-A/2015."],
+["aec","As AAAF (atividades de animação e de apoio à família) destinam-se a:",["Crianças da educação pré-escolar","Alunos do 2.º ciclo","Alunos do secundário","Adultos"],0,"Artigo 3.º da Portaria 644-A/2015."],
+["aec","A CAF (componente de apoio à família) destina-se a:",["Pré-escolar","Alunos do 1.º ciclo, antes e depois das atividades e nas interrupções letivas","Professores","Alunos do secundário"],1,"Artigo 5.º da Portaria 644-A/2015."],
+["aec","As AEC são:",["De oferta facultativa e pagas","De oferta obrigatória, frequência gratuita e inscrição facultativa","Obrigatórias para todos","Só para bons alunos"],1,"Artigo 8.º."],
+["aec","Depois de inscrever o filho nas AEC, o encarregado de educação:",["Pode desistir a qualquer momento","Compromete-se a que o aluno as frequente até ao fim do ano letivo","Paga uma mensalidade","Escolhe só os dias que quiser"],1,"Artigo 8.º, n.º 2."],
+["aec","Os estabelecimentos de pré-escolar e 1.º ciclo mantêm-se abertos:",["Até às 15h30","Pelo menos até às 17h30 e no mínimo 8 horas por dia","Até às 20h00","6 horas por dia"],1,"Artigo 2.º, n.º 4."],
+["aec","Qual é a duração semanal das AEC nos 1.º e 2.º anos?",["Entre 3 e 5,5 horas","Entre 5 e 7,5 horas","10 horas","2 horas"],1,"Artigo 9.º: 5 a 7,5 h nos 1.º e 2.º anos; 3 a 5,5 h nos 3.º e 4.º anos."],
+["aec","A norma portuguesa de referência para as AEC e o apoio à família é a:",["NP 4510:2015","NP EN ISO 9001","NP 4397","NP 1234"],0,"Portaria 644-A/2015 (preâmbulo)."],
+["aec","Um acidente durante as AEC, ou no trajeto, está coberto:",["Pelo seguro de saúde dos pais","Pelo seguro escolar","Por ninguém","Pelo seguro da associação de pais"],1,"Artigo 25.º."],
+["aec","Quem pode ser entidade promotora das AEC?",["Agrupamentos de escolas, municípios, associações de pais e IPSS","Só o Ministério","Só empresas privadas","Só os professores"],0,"Artigo 13.º da Portaria 644-A/2015."],
+// Inclusiva
+["incl","O regime jurídico da educação inclusiva está no:",["Decreto-Lei n.º 54/2018, de 6 de julho","Decreto-Lei n.º 3/2008","Decreto-Lei n.º 55/2018","Despacho n.º 8297-C/2019"],0,"DL 54/2018 (o DL 3/2008 foi revogado)."],
+["incl","As medidas de suporte à aprendizagem e à inclusão são de três níveis:",["Básicas, médias e avançadas","Universais, seletivas e adicionais","Leves, moderadas e graves","Individuais, de turma e de escola"],1,"Artigo 7.º."],
+["incl","Segundo o DL 54/2018, os assistentes operacionais são:",["Recursos humanos específicos de apoio à aprendizagem e à inclusão","Excluídos da educação inclusiva","Responsáveis por elaborar o PEI","Os únicos responsáveis pelos alunos com medidas"],0,"Artigo 11.º: recursos humanos específicos — docentes de educação especial, técnicos especializados e assistentes operacionais, preferencialmente com formação específica."],
+["incl","Desde a alteração de 2019 (Lei n.º 116/2019), os assistentes operacionais podem integrar a equipa multidisciplinar (EMAEI) como:",["Elementos permanentes","Elementos variáveis","Coordenadores","Não podem integrar"],1,"Artigo 12.º, n.º 5: são elementos variáveis, entre outros, os docentes do aluno, os assistentes operacionais e outros técnicos."],
+["incl","O que é a EMAEI?",["Equipa multidisciplinar de apoio à educação inclusiva","Escola municipal de apoio educativo","Equipa médica","Entidade de mediação"],0,"Artigo 12.º."],
+["incl","O plano individual de transição (PIT) prepara a transição para a vida pós-escolar e aplica-se:",["Logo no 1.º ano","Nos últimos três anos da escolaridade obrigatória, para alunos com medidas adicionais","Só no último mês","Quando os pais pedirem"],1,"Artigo 25.º."],
+["incl","Qual destas é uma medida universal?",["Adaptações curriculares significativas","Diferenciação pedagógica","Plano individual de transição","Frequência do ano por disciplinas"],1,"Artigo 8.º."],
+["incl","O Centro de Apoio à Aprendizagem (CAA) é:",["Uma sala separada só para alunos com deficiência","Uma estrutura de apoio que complementa o trabalho feito na turma","Um centro de saúde","Uma empresa privada"],1,"Artigo 13.º."],
+// Diabetes
+["diab","O Despacho n.º 8297-C/2019 aprova o regulamento de apoio:",["A crianças e jovens com Diabetes Mellitus tipo 1 na escola","À alimentação escolar","Às AEC","Ao transporte escolar"],0,"Despacho n.º 8297-C/2019, de 18 de setembro."],
+["diab","Quem elabora o Plano de Saúde Individual (PSI) do aluno com diabetes tipo 1?",["O assistente operacional sozinho","A equipa de saúde escolar, com os pais e a escola, a partir do plano terapêutico","O professor de Educação Física","A Câmara"],1,"Orientação DGS 006/2016 e Despacho 8297-C/2019."],
+["diab","Quem traz, mantém e renova diariamente o material da diabetes?",["A escola","Os pais/encarregados de educação","O centro de saúde","O assistente operacional"],1,"Orientação DGS 006/2016."],
+["diab","Um aluno com diabetes tipo 1 pode participar em visitas de estudo e Educação Física?",["Nunca","Sim, em todas as atividades, segundo o PSI","Só com o pai presente","Só se não houver comida"],1,"Orientação DGS 006/2016."],
+["diab","Um aluno diabético fica pálido, suado, a tremer e confuso. Isto sugere:",["Hipoglicemia (açúcar baixo)","Gripe","Cansaço normal","Febre"],0,"Sinais típicos de hipoglicemia. Segue-se o PSI: açúcar de absorção rápida se estiver consciente, e avisar."],
+["diab","Se o aluno diabético estiver inconsciente, deve-se:",["Dar-lhe água com açúcar à boca","Não dar nada pela boca, posição lateral de segurança, ligar 112 e seguir o PSI","Deixá-lo a dormir","Esperar pelos pais"],1,"Nunca dar nada pela boca a quem está inconsciente."],
+["diab","Qual é a duração da formação básica em diabetes tipo 1 recomendada para docentes e não docentes?",["2 horas","14 horas","25 horas","50 horas"],0,"Orientação DGS 006/2016: 2 horas para a comunidade escolar; 14 horas para as equipas de saúde escolar."],
+// Perfil
+["perfil","O Perfil dos Alunos à Saída da Escolaridade Obrigatória foi homologado pelo:",["Despacho n.º 6478/2017, de 26 de julho","Decreto-Lei n.º 54/2018","Despacho n.º 8297-C/2019","Portaria n.º 272-A/2017"],0,"Despacho n.º 6478/2017."],
+["perfil","Quantas áreas de competências tem o Perfil dos Alunos?",["5","8","10","12"],2,"São 10 áreas de competências."],
+["perfil","Qual destes é um valor do Perfil dos Alunos?",["Responsabilidade e integridade","Competitividade","Obediência","Rapidez"],0,"Valores: responsabilidade e integridade; excelência e exigência; curiosidade, reflexão e inovação; cidadania e participação; liberdade."],
+["perfil","Qual destas é uma área de competências do Perfil dos Alunos?",["Relacionamento interpessoal","Contabilidade","Condução","Gestão financeira"],0,"Uma das 10 áreas."],
+["perfil","O Perfil dos Alunos refere-se a que período?",["Ao fim do 1.º ciclo","Ao fim dos 12 anos de escolaridade obrigatória","Ao ensino superior","Ao pré-escolar"],1,"É o perfil à saída da escolaridade obrigatória (12.º ano)."],
+// CFAE
+["cfae","O Decreto-Lei n.º 127/2015 regula:",["Os Centros de Formação de Associação de Escolas (CFAE)","As AEC","A educação inclusiva","Os rácios de pessoal"],0,"DL 127/2015, de 7 de julho."],
+["cfae","Quais são os órgãos de direção e gestão de um CFAE?",["Comissão pedagógica e diretor","Conselho geral e conselho pedagógico","Assembleia e câmara","Presidente e tesoureiro"],0,"A comissão pedagógica tem duas secções: conselho de diretores e secção de formação e monitorização."],
+["cfae","A formação dos CFAE destina-se:",["Só a professores","Ao pessoal docente e não docente das escolas associadas","Só a alunos","Só a pais"],1,"Em Matosinhos, o CFAE organiza ações para assistentes operacionais."]
+];
+
+const DES=[
+["Durante o recreio, uma criança cai e faz uma ferida no joelho que sangra. Como atuas?","Primeiros socorros",["Manter a calma, afastar os colegas e tranquilizar a criança.","Lavar as mãos e calçar luvas descartáveis.","Lavar a ferida com água corrente ou soro fisiológico, do centro para fora.","Desinfetar e cobrir com compressa esterilizada ou penso.","Não soprar, não usar algodão e não reutilizar luvas ou compressas noutra criança.","Se for grave, profunda, com corpo estranho ou não parar de sangrar: comprimir (se não houver suspeita de fratura) e ligar 112.","Informar o educador ou professor, registar a ocorrência e avisar o encarregado de educação."]],
+["Um aluno com diabetes tipo 1 fica pálido, a suar e a tremer no intervalo. O que fazes?","Diabetes tipo 1",["Não o deixar sozinho e pedir ajuda ao adulto com formação indicado no PSI.","Se estiver consciente e conseguir engolir, dar açúcar de absorção rápida, como diz o PSI.","Vigiar e reavaliar passados alguns minutos, segundo o PSI.","Se perder a consciência: nada pela boca, posição lateral de segurança, ligar 112; glucagon só se previsto no PSI e por pessoa treinada.","Avisar a direção e os pais e registar a ocorrência."]],
+["Uma criança do pré-escolar aparece com nódoas negras repetidas e diz que 'o pai bate'. Como deve atuar um assistente operacional?","Crianças em perigo",["Ouvir a criança com calma, sem a pressionar com perguntas nem prometer segredo.","Não confrontar a família.","Registar o que viu e ouviu, com as palavras da criança, data e hora.","Comunicar de imediato ao educador e à direção (a escola é a 1.ª entidade a intervir).","A escola sinaliza à CPCJ, ou ao Ministério Público ou à polícia se houver perigo atual ou iminente.","Guardar sigilo sobre o caso."]],
+["Explica a diferença entre AAAF, CAF e AEC.","Portaria 644-A/2015",["AAAF: acompanhamento das crianças do pré-escolar antes e depois das atividades educativas e nas interrupções letivas.","CAF: acompanhamento dos alunos do 1.º ciclo antes e depois das atividades curriculares e das AEC, e nas interrupções.","AEC: atividades do 1.º ciclo, lúdicas, formativas e culturais. Oferta obrigatória, frequência gratuita, inscrição facultativa; depois de inscrito, frequenta até ao fim do ano.","As escolas ficam abertas pelo menos até às 17h30 e 8 horas por dia."]],
+["Qual o papel do assistente operacional na inclusão de alunos com necessidades específicas?","DL 54/2018",["É um recurso humano específico de apoio à aprendizagem (art. 11.º), preferencialmente com formação específica.","Pode ser elemento variável da EMAEI (art. 12.º).","Apoia a mobilidade, a alimentação, a higiene, os cuidados pessoais e a segurança.","Colabora com os docentes e o Centro de Apoio à Aprendizagem, seguindo o que está no RTP e no PEI.","Promove a autonomia e a participação do aluno na turma e no recreio, sem o isolar.","Comunica o que observa ao docente e respeita a confidencialidade."]],
+["Indica e explica três deveres do trabalhador em funções públicas.","LTFP",["Zelo: conhecer e cumprir as normas e instruções e melhorar os seus conhecimentos.","Obediência: cumprir as ordens legítimas dos superiores, em objeto de serviço.","Correção: tratar com respeito alunos, pais, colegas e superiores.","Outros (art. 73.º): interesse público, isenção, imparcialidade, informação, lealdade, assiduidade, pontualidade."]],
+["Um pai oferece-te um cabaz de Natal de 200 euros. O que fazes?","Código de Conduta de Matosinhos",["Não aceitar ofertas ligadas às funções, salvo as de valor meramente simbólico.","A partir de 150 euros, a oferta compromete a imparcialidade.","Se já foi recebida, entregar para registo no prazo de 2 dias úteis (art. 30.º).","Informar o superior hierárquico."]],
+["Dois alunos do 1.º ciclo começam a bater-se no recreio. Como intervéns?","Vigilância e segurança",["Separar os alunos com calma e firmeza, sem agressividade, e garantir a segurança dos outros.","Verificar se alguém está ferido e prestar os primeiros socorros necessários.","Ouvir cada aluno em separado, sem tomar partido.","Informar o professor titular ou o responsável pelo recreio, que decide o seguimento disciplinar.","Registar a ocorrência."]]
+];
+
+const RES=[
+["func","Aviso OE202607/0673 — conteúdo funcional",["Participar em ações de desenvolvimento pessoal e cívico de crianças e jovens.","Apoiar a atividade docente e as atividades de enriquecimento curricular.","Acompanhar crianças e jovens (animação socioeducativa, apoio às famílias, apoio a quem tem necessidades de saúde).","Atender visitantes, controlar entradas e saídas e cooperar na segurança.","Limpeza, conservação e arrumação de instalações e material.","Apoiar a ação social escolar: refeições, fruta e leite escolar.","Prestar primeiros socorros e acompanhar alunos a unidades de saúde.","Atender o telefone, transmitir mensagens e reproduzir documentos.","Prova: escrita, 1 hora, sem consulta, de 0 a 20. Nota final: prova 70% + entrevista 30%, com avaliação psicológica Apto/Não Apto."]],
+["cpa","Decreto-Lei n.º 4/2015 — CPA",["Princípios (art. 3.º a 19.º): legalidade, interesse público, boa administração, igualdade, proporcionalidade, justiça e razoabilidade, imparcialidade, boa-fé, colaboração, participação, decisão, administração eletrónica, gratuitidade, responsabilidade, administração aberta, proteção de dados.","Impedimentos (art. 69.º): não intervém quem tenha interesse próprio, do cônjuge ou de familiares próximos. Escusa e suspeição (art. 73.º).","Prazo geral: 10 dias (art. 86.º). Contagem (art. 87.º): não conta o dia do evento; suspende-se ao sábado, domingo e feriado.","Decisão de procedimento de iniciativa particular: 60 dias, prorrogável até 90 em casos excecionais (art. 128.º).","Audiência dos interessados: prazo não inferior a 10 dias (art. 122.º).","Reclamação para o autor do ato: 15 dias (art. 191.º). Recurso hierárquico necessário para o superior: 30 dias (art. 193.º)."]],
+["ltfp","Lei n.º 35/2014 — LTFP",["Vínculos (art. 6.º): contrato de trabalho em funções públicas, nomeação, comissão de serviço.","Carreiras gerais (art. 88.º): técnico superior (grau 3), assistente técnico (grau 2), assistente operacional (grau 1).","Período experimental, contrato por tempo indeterminado (art. 49.º): 90 dias para assistente operacional, 180 para assistente técnico, 240 para técnico superior.","Deveres (art. 73.º): interesse público, isenção, imparcialidade, informação, zelo, obediência, lealdade, correção, assiduidade, pontualidade.","Horário (art. 105.º): 7 horas por dia, 35 por semana. Férias (art. 126.º): 22 dias úteis + 1 por cada 10 anos de serviço.","Sanções (art. 180.º): repreensão escrita, multa, suspensão, despedimento disciplinar ou demissão. Suspensão: 20 a 90 dias por infração, máximo 240 por ano (art. 181.º).","Prescrição (art. 178.º): a infração prescreve em 1 ano; o procedimento tem de ser instaurado nos 60 dias seguintes a um superior ter conhecimento."]],
+["desc","DL n.º 21/2019 e Portaria n.º 272-A/2017",["DL 21/2019: transfere para os municípios competências na educação — pessoal não docente, refeições, ação social escolar, transportes, edifícios e equipamentos, segurança, Conselho Municipal de Educação e carta educativa.","Pessoal não docente (art. 42.º a 44.º): a Câmara recruta, seleciona e gere. O diretor do agrupamento tem o poder de direção (horários, distribuição de serviço, penas inferiores a multa) e propõe à Câmara o mapa de férias e elementos para a avaliação.","Carta educativa: revista obrigatoriamente de 10 em 10 anos. Conselho Municipal de Educação: consultivo, presidido pelo presidente da Câmara.","Portaria 272-A/2017: fórmula da dotação máxima de pessoal não docente por agrupamento. Pré-escolar: 1 assistente operacional por grupo/sala. Residência escolar: 5 + 1 por cada 30 residentes. Alunos com certas medidas de educação inclusiva pesam mais no cálculo."]],
+["etica","Regulamento n.º 650/2026 — Código de Conduta e Ética de Matosinhos",["Aplica-se a todos os colaboradores, incluindo estagiários e prestadores de serviços.","Princípios: legalidade, integridade, igualdade, proporcionalidade, boa-fé, imparcialidade, interesse público, sigilo, lealdade.","Sigilo (art. 16.º): continua depois de sair da Câmara.","Conflitos de interesses (art. 27.º e 28.º): comunicar ao superior e fazer declaração. Acumulação de funções (art. 29.º): autorização prévia.","Ofertas (art. 30.º): a partir de 150 euros compromete a imparcialidade; registo em 2 dias úteis.","Comunicação social (art. 22.º): autorização prévia. Assédio (art. 31.º a 34.º): dever de prevenir e participar.","Denúncias (art. 41.º): canal interno da Lei 93/2021. Sanções (art. 40.º): as do art. 180.º da LTFP. Revisão de 3 em 3 anos; em vigor no dia seguinte à publicação."]],
+["cdc","Convenção sobre os Direitos da Criança (ONU)",["Adotada a 20 de novembro de 1989; Portugal ratificou a 21 de setembro de 1990. Tem 54 artigos.","Criança: todo o ser humano com menos de 18 anos (art. 1.º).","Quatro princípios: não discriminação (2.º), interesse superior da criança (3.º), vida e desenvolvimento (6.º), opinião e participação (12.º).","Outros: proteção contra a violência (19.º), educação (28.º e 29.º), brincar e tempos livres (31.º).","Dia Mundial da Criança em Portugal: 1 de junho. 20 de novembro: aniversário da Convenção."]],
+["lpcjp","Lei n.º 147/99 — Proteção de Crianças e Jovens em Perigo",["Criança ou jovem: menos de 18 anos, ou menos de 21 se pedir a continuação da intervenção (até 25 em certos casos).","Perigo (art. 3.º): abandono, maus-tratos físicos ou psíquicos, abuso sexual, falta de cuidados, trabalho excessivo, exposição a violência doméstica, comportamentos graves sem oposição dos pais.","Princípios (art. 4.º): interesse superior, privacidade, intervenção precoce, intervenção mínima, proporcionalidade, responsabilidade parental, prevalência da família, informação, audição da criança, subsidiariedade.","Subsidiariedade: 1.º escola e outras entidades de infância e juventude; 2.º CPCJ; 3.º tribunais.","CPCJ precisa do consentimento dos pais e da não oposição da criança com 12 ou mais anos (art. 9.º e 10.º).","Medidas (art. 35.º): apoio junto dos pais; apoio junto de outro familiar; confiança a pessoa idónea; apoio para autonomia de vida; acolhimento familiar; acolhimento residencial; confiança com vista à adoção."]],
+["aec","Portaria n.º 644-A/2015 e NP 4510:2015",["Pré-escolar e 1.º ciclo abertos pelo menos até às 17h30 e 8 horas por dia.","AAAF (pré-escolar), CAF (1.º ciclo) e AEC (1.º ciclo).","AEC: lúdicas, formativas e culturais. Oferta obrigatória, frequência gratuita, inscrição facultativa; inscrito, frequenta até ao fim do ano.","Carga semanal das AEC: 5 a 7,5 h (1.º e 2.º anos); 3 a 5,5 h (3.º e 4.º anos).","Promotores: agrupamentos, municípios, associações de pais e IPSS. Acidentes: seguro escolar.","NP 4510:2015: norma de referência preferencial para planear, acompanhar e avaliar as AEC e o apoio à família (a norma completa é vendida pelo IPQ)."]],
+["incl","Decreto-Lei n.º 54/2018 — Educação inclusiva",["Objetivo: todos os alunos com acesso ao currículo e a participar na escola e na turma.","Medidas universais (todos: diferenciação pedagógica, acomodações curriculares, comportamento pró-social), seletivas (adaptações não significativas, apoio psicopedagógico, apoio tutorial) e adicionais (adaptações significativas, PIT, ensino estruturado, autonomia pessoal e social).","Recursos humanos específicos (art. 11.º): docentes de educação especial, técnicos especializados e assistentes operacionais, preferencialmente com formação específica.","EMAEI (art. 12.º): propõe medidas e elabora o relatório técnico-pedagógico. Os assistentes operacionais podem ser elementos variáveis.","CAA: Centro de Apoio à Aprendizagem, complementa a turma. PEI: programa educativo individual. PIT: nos últimos três anos da escolaridade obrigatória."]],
+["diab","Despacho n.º 8297-C/2019 e Orientação DGS 006/2016",["O despacho aprova o regulamento de apoio a crianças e jovens com diabetes tipo 1 na escola.","Plano de Saúde Individual (PSI): feito pela equipa de saúde escolar com os pais e a escola. Inclui contactos, glicemia, insulina, refeições, sinais e tratamento da hipo e da hiperglicemia, atividade física e autonomia.","Pais: informam a escola e trazem e renovam o material todos os dias. Escola: designa pessoal para formação e informa os pais de qualquer ocorrência.","Formação: 2 horas para docentes e não docentes.","Sem restrições a Educação Física, festas ou visitas de estudo.","Hipoglicemia: palidez, suores, tremores, fome, irritação, confusão. Consciente: açúcar rápido segundo o PSI. Inconsciente: nada pela boca, posição lateral de segurança, 112."]],
+["perfil","Despacho n.º 6478/2017 — Perfil dos Alunos",["O que se espera de um jovem no fim dos 12 anos de escolaridade obrigatória.","Princípios: base humanista, saber, aprendizagem, inclusão, coerência e flexibilidade, adaptabilidade e ousadia, sustentabilidade, estabilidade.","Valores: responsabilidade e integridade; excelência e exigência; curiosidade, reflexão e inovação; cidadania e participação; liberdade.","10 áreas de competências: linguagens e textos; informação e comunicação; raciocínio e resolução de problemas; pensamento crítico e criativo; relacionamento interpessoal; desenvolvimento pessoal e autonomia; bem-estar, saúde e ambiente; sensibilidade estética e artística; saber científico, técnico e tecnológico; consciência e domínio do corpo."]],
+["cfae","Decreto-Lei n.º 127/2015 — CFAE",["Entidades formadoras criadas por agrupamentos de escolas e escolas não agrupadas de uma área geográfica.","Formação contínua para pessoal docente e não docente.","Órgãos: comissão pedagógica (com conselho de diretores e secção de formação e monitorização) e diretor.","Instrumentos: regulamento interno, plano de formação, bolsa interna de formadores."]]
+];
+
+const LS="treinoAO_v1";
+let st={ans:{},err:[]};
+try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.ans&&s.v===2)st=s}catch(e){}
+st.v=2;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L="ABCD";
+const keys=Object.keys(TEMAS);
+
+function record(i,ok){const r=st.ans[i]||[0,0];r[0]++;if(ok)r[1]++;st.ans[i]=r;
+ if(!ok){if(!st.err.includes(i))st.err.push(i)}else st.err=st.err.filter(x=>x!==i);save()}
+
+function home(){
+ let n=0,c=0;Object.values(st.ans).forEach(r=>{n+=r[0];c+=r[1]});
+ $("#sResp").textContent=n;$("#sPct").textContent=n?Math.round(c/n*100)+"%":"–";$("#sErr").textContent=st.err.length;
+ $("#temaList").innerHTML=keys.map((k,x)=>{
+  const ids=Q.map((q,i)=>q[0]===k?i:-1).filter(i=>i>=0);
+  const ok=ids.filter(i=>st.ans[i]&&st.ans[i][1]>0).length;
+  return `<div class="tema"><div><h3>${TEMAS[k]}</h3><small>${ok} de ${ids.length} perguntas já acertadas</small></div><button class="btn sec" data-tema="${k}">Treinar</button><div class="pencil"><i style="width:${ids.length?ok/ids.length*100:0}%;--c:${COR[x%COR.length]}"></i></div></div>`}).join("");
+}
+
+let sel=new Set(keys),pool=[],cur=null,onlyErr=false;
+function chips(){const all=sel.size===keys.length&&!onlyErr;$("#treinoTemas").innerHTML=`<button class="chip ${all?"on":""}" data-all>Todos</button>`+keys.map(k=>`<button class="chip ${sel.has(k)&&!all&&!onlyErr?"on":""}" data-chip="${k}">${TEMAS[k]}</button>`).join("")+`<button class="chip ${onlyErr?"on":""}" data-errs>Rever erros (${st.err.length})</button>`}
+function nextQ(){
+ const box=$("#treinoBox");box.dataset.done="";
+ if(!pool.length){pool=shuf(onlyErr?st.err.slice():Q.map((q,i)=>sel.has(q[0])?i:-1).filter(i=>i>=0))}
+ if(!pool.length){box.innerHTML=`<p>${onlyErr?"Não tens erros para rever. Muito bem!":"Escolhe pelo menos um tema."}</p>`;return}
+ cur=pool.pop();const q=Q[cur];const order=shuf([0,1,2,3]);
+ box.innerHTML=`<div class="qhead"><span class="tag">${TEMAS[q[0]]}</span><span class="small">${onlyErr?"Revisão de erros":"Treino"}</span></div><p class="qtext">${q[1]}</p><div class="opts">${order.map((o,j)=>`<button class="opt" data-o="${o}"><span class="l">${L[j]}</span><span>${q[2][o]}</span></button>`).join("")}</div><div id="fb"></div>`;
+}
+function answerT(btn){
+ const box=$("#treinoBox");if(box.dataset.done==="1")return;
+ const q=Q[cur],o=+btn.dataset.o,ok=o===q[3];box.dataset.done="1";
+ box.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(+b.dataset.o===q[3])b.classList.add("ok")});
+ if(!ok)btn.classList.add("bad");record(cur,ok);
+ $("#fb").innerHTML=`<div class="exp ${ok?"good":"bad"}"><b>${ok?"Muito bem, está certo!":"Ainda não. A resposta certa está a verde."}</b>${q[4]}</div><div class="row" style="margin-top:14px"><button class="btn" id="nx">Próxima pergunta</button></div>`;
+ $("#nx").focus();
+}
+
+let ex=null,tick=null;
+function exStart(){
+ const byT={};Q.forEach((q,i)=>{(byT[q[0]]=byT[q[0]]||[]).push(i)});
+ let ids=[];Object.values(byT).forEach(a=>ids.push(...shuf(a).slice(0,2)));
+ const rest=shuf(Q.map((q,i)=>i).filter(i=>!ids.includes(i)));ids=shuf(ids.concat(rest.slice(0,30-ids.length)));
+ ex={ids,ord:ids.map(()=>shuf([0,1,2,3])),pick:ids.map(()=>null),i:0,end:Date.now()+3600e3};
+ clearInterval(tick);tick=setInterval(exTime,1000);exDraw();
+}
+function exTime(){if(!ex)return;const s=Math.max(0,Math.round((ex.end-Date.now())/1000));const t=$("#tm");if(t){t.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");t.classList.toggle("low",s<300)}if(s===0)exFinish()}
+function exIntro(){ex=null;clearInterval(tick);$("#exameBox").innerHTML=`<div class="sheet"><p style="margin-top:0">30 perguntas de escolha múltipla, de todos os temas, em 60 minutos — o tempo da prova verdadeira. Podes saltar e voltar atrás. No fim tens a nota de 0 a 20 e a correção de cada pergunta.</p><p class="small">Na prova real também pode haver perguntas de resposta escrita: treina-as em "Casos práticos". Abaixo de 9,5 valores, em regra, o candidato é excluído.</p><button class="btn yel" id="exGo">Começar agora</button></div>`}
+function exDraw(){
+ const k=ex.ids[ex.i],q=Q[k];
+ $("#exameBox").innerHTML=`<div class="sheet"><div class="qhead"><span class="tag">Pergunta ${ex.i+1} de ${ex.ids.length}</span><span class="timer" id="tm">60:00</span></div><p class="qtext">${q[1]}</p><div class="opts">${ex.ord[ex.i].map((o,j)=>`<button class="opt ${ex.pick[ex.i]===o?"pick":""}" data-xo="${o}"><span class="l">${L[j]}</span><span>${q[2][o]}</span></button>`).join("")}</div><div class="dots">${ex.ids.map((_,j)=>`<button data-jump="${j}" class="${ex.pick[j]!==null?"done":""} ${j===ex.i?"cur":""}" aria-label="Pergunta ${j+1}">${j+1}</button>`).join("")}</div><div class="row"><button class="btn sec" id="exPrev" ${ex.i?"":"disabled"}>Anterior</button><button class="btn sec" id="exNext" ${ex.i<ex.ids.length-1?"":"disabled"}>Seguinte</button><button class="btn yel" id="exEnd">Entregar prova</button></div></div>`;
+ exTime();
+}
+function exFinish(){
+ if(!ex)return;clearInterval(tick);
+ let c=0;ex.ids.forEach((k,j)=>{const ok=ex.pick[j]===Q[k][3];if(ok)c++;if(ex.pick[j]!==null)record(k,ok)});
+ const v=c/ex.ids.length*20,nota=v.toFixed(1).replace(".",",");
+ const msg=v>=16?"Excelente! Estás pronta.":v>=9.5?"Passaste! Revê os erros para subir a nota.":"Abaixo de 9,5. Revê os temas com mais erros e tenta outra vez.";
+ $("#exameBox").innerHTML=`<div class="sheet"><div class="result"><div class="badge"><div><b>${nota}</b><span>valores</span></div></div><h3 style="font-size:24px">${msg}</h3><p>${c} certas em ${ex.ids.length}.</p><div class="row" style="justify-content:center"><button class="btn yel" id="exGo">Novo exame</button><button class="btn sec" data-go="inicio">Ver progresso</button></div></div><h3 style="margin-top:10px">Correção</h3>`+ex.ids.map((k,j)=>{const q=Q[k],p=ex.pick[j],ok=p===q[3];return `<div class="rev"><span class="tag">${j+1}. ${TEMAS[q[0]]}</span><p><strong>${q[1]}</strong></p><p style="color:var(${ok?"--grn":"--red"});font-weight:800">${p===null?"Sem resposta. ":ok?"":"A tua: "+q[2][p]+". "}Certa: ${q[2][q[3]]}</p><p class="small">${q[4]}</p></div>`}).join("")+`</div>`;
+ ex=null;home();window.scrollTo(0,0);
+}
+
+$("#desList").innerHTML=DES.map((d,i)=>`<details><summary><span>${d[0]}<span class="law">${d[1]}</span></span></summary><div class="body"><textarea aria-label="A tua resposta" placeholder="Escreve aqui a tua resposta antes de ver a resposta-modelo." data-d="${i}"></textarea><details class="inner"><summary>Ver resposta-modelo</summary><div class="modelo"><ul>${d[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></details></div></details>`).join("");
+$("#resList").innerHTML=RES.map(r=>`<details><summary><span>${TEMAS[r[0]]}<span class="law">${r[1]}</span></span></summary><div class="body"><ul>${r[2].map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn sec" data-tema="${r[0]}">Treinar este tema</button></div></details>`).join("");
+try{const d=JSON.parse(localStorage.getItem(LS+"_d")||"{}");document.querySelectorAll("textarea[data-d]").forEach(t=>{t.value=d[t.dataset.d]||""})}catch(e){}
+document.addEventListener("input",e=>{if(e.target.dataset.d===undefined)return;try{const d=JSON.parse(localStorage.getItem(LS+"_d")||"{}");d[e.target.dataset.d]=e.target.value;localStorage.setItem(LS+"_d",JSON.stringify(d))}catch(x){}});
+
+function show(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+ if(v==="inicio")home();if(v==="treino"){chips();if(!$("#treinoBox").innerHTML)nextQ()}if(v==="exame"&&!ex)exIntro();
+ if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);window.scrollTo(0,0)}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.v)show(b.dataset.v);
+ else if(b.dataset.go)show(b.dataset.go);
+ else if(b.dataset.tema){sel=new Set([b.dataset.tema]);onlyErr=false;pool=[];$("#treinoBox").innerHTML="";show("treino")}
+ else if(b.id==="revErr"){onlyErr=true;pool=[];$("#treinoBox").innerHTML="";show("treino")}
+ else if(b.hasAttribute("data-all")){sel=new Set(keys);onlyErr=false;pool=[];chips();nextQ()}
+ else if(b.hasAttribute("data-errs")){onlyErr=true;pool=[];chips();nextQ()}
+ else if(b.dataset.chip){const k=b.dataset.chip;if(onlyErr||sel.size===keys.length){sel=new Set([k])}else{sel.has(k)?sel.delete(k):sel.add(k)}onlyErr=false;pool=[];chips();nextQ()}
+ else if(b.dataset.o!==undefined)answerT(b);
+ else if(b.id==="nx"){nextQ();chips()}
+ else if(b.id==="exGo")exStart();
+ else if(b.dataset.xo!==undefined){ex.pick[ex.i]=+b.dataset.xo;if(ex.i<ex.ids.length-1)ex.i++;exDraw()}
+ else if(b.dataset.jump!==undefined){ex.i=+b.dataset.jump;exDraw()}
+ else if(b.id==="exPrev"){ex.i--;exDraw()}
+ else if(b.id==="exNext"){ex.i++;exDraw()}
+ else if(b.id==="exEnd"){const f=ex.pick.filter(p=>p===null).length;if(f&&!b.dataset.sure){b.dataset.sure=1;b.textContent=`Faltam ${f}. Entregar mesmo assim?`;return}exFinish()}
+});
+const start=location.hash.slice(1);show(["inicio","treino","exame","desenv","resumos"].includes(start)?start:"inicio");
+}
+</script>
+</body>
+</html>

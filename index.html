@@ -2,7 +2,10 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treino AO">
+<meta name="theme-color" content="#24463d">
 <title>Treino para a prova de assistente operacional</title>
 <meta name="claude:search" content="App de estudo para a prova de conhecimentos de assistente operacional (pessoal não docente, ação educativa). Tem resumos da legislação, treino por tema com explicações, exame simulado de uma hora com nota de 0 a 20 e casos práticos com respostas-modelo. Visual de sala de aula: caderno quadriculado, quadro de giz, lápis de cor e blocos de letras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,27 +16,35 @@
    PICTURE: cena desenhada de sala de aula (quadro, blocos ABC, lápis, régua, maçã) no cabeçalho.
    COLOUR and TYPE: papel branco com quadrícula azul, amarelo-lápis, azul-céu, vermelho-tomate, verde-quadro; Fredoka + Nunito.
    LAYOUT: coluna única até 880px, separadores como etiquetas de dossiê, tudo empilha no telemóvel. */
-:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#18302a);--grid:light-dark(#dbe9f7,#22403a);--ink:light-dark(#22303c,#f3efe3);--mut:light-dark(#5d6b78,#b9c7bf);--card:light-dark(#ffffff,#1f3a33);--line:light-dark(#e3e8ee,#2f5148);--yel:#ffc83d;--sky:light-dark(#2f80d1,#7cc0ff);--sky2:light-dark(#e5f1fc,#21485a);--red:light-dark(#e2553b,#ff8f78);--red2:light-dark(#fdebe6,#4a2a24);--grn:light-dark(#2f8f57,#7fdca4);--grn2:light-dark(#e5f5ec,#1f4a36);--board:#24463d;--chalk:#f4f1e6}
+:root{color-scheme:light dark;--bg:#fffdf8;--grid:#dbe9f7;--ink:#22303c;--mut:#5d6b78;--card:#ffffff;--line:#e3e8ee;--sky:#2f80d1;--sky2:#e5f1fc;--red:#e2553b;--red2:#fdebe6;--grn:#2f8f57;--grn2:#e5f5ec;--yel:#ffc83d;--board:#24463d;--chalk:#f4f1e6;--btxt:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#18302a;--grid:#22403a;--ink:#f3efe3;--mut:#b9c7bf;--card:#1f3a33;--line:#2f5148;--sky:#7cc0ff;--sky2:#21485a;--red:#ff8f78;--red2:#4a2a24;--grn:#7fdca4;--grn2:#1f4a36;--btxt:#0d1f2b}}
+:root[data-theme=dark]{--bg:#18302a;--grid:#22403a;--ink:#f3efe3;--mut:#b9c7bf;--card:#1f3a33;--line:#2f5148;--sky:#7cc0ff;--sky2:#21485a;--red:#ff8f78;--red2:#4a2a24;--grn:#7fdca4;--grn2:#1f4a36;--btxt:#0d1f2b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{touch-action:manipulation}
 body{margin:0;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
 h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0;font-weight:600}
-.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px,env(safe-area-inset-right)) 0 max(4vw,16px,env(safe-area-inset-left))}
 button{font:inherit;cursor:pointer}
 button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="home">
 
 <style>
 .hero{background:var(--board);color:var(--chalk);border-bottom:10px solid #b9804a;position:relative}
+.hero{padding-top:env(safe-area-inset-top)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;padding-top:26px;padding-bottom:22px}
 .hero h1{font-size:clamp(28px,5vw,44px);color:#fff}
 .hero p{margin:10px 0 0;color:#d9e4dc;max-width:46ch}
 .hero .who{display:inline-block;background:var(--yel);color:#3a2b00;font:600 14px Fredoka,sans-serif;padding:4px 12px;border-radius:999px;margin-bottom:12px}
 .scene{width:100%;height:auto;display:block}
-@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:380px;margin:0 auto}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:260px;margin:0 auto}}
+body:not(.home) .hero .scene,body:not(.home) .hero p,body:not(.home) .hero .who{display:none}
+body:not(.home) .hero .wrap{padding-top:14px;padding-bottom:12px}
+body:not(.home) .hero h1{font-size:clamp(20px,4vw,28px)}
 </style>
 <header class="hero"><div class="wrap">
 <div>
@@ -62,8 +73,10 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px so
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);box-shadow:0 4px 10px -8px rgba(0,0,0,.25)}
-nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px}
-nav button{flex:none;border:2px solid var(--line);border-bottom:0;background:var(--card);padding:10px 16px;min-height:46px;color:var(--mut);border-radius:12px 12px 0 0;font:600 16px Fredoka,sans-serif}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav .wrap::-webkit-scrollbar{display:none}
+@media(max-width:600px){nav button{font-size:15px;padding:10px 11px}}
+nav button{flex:none;border:2px solid var(--line);border-bottom:0;background:var(--card);padding:10px 14px;min-height:46px;color:var(--mut);border-radius:12px 12px 0 0;font:600 16px Fredoka,sans-serif}
 nav button[aria-selected=true]{background:var(--yel);border-color:var(--yel);color:#3a2b00}
 </style>
 <nav><div class="wrap" role="tablist">
@@ -75,11 +88,11 @@ nav button[aria-selected=true]{background:var(--yel);border-color:var(--yel);col
 </div></nav>
 
 <style>
-main{padding:26px 0 70px}
+main{padding:26px 0 calc(70px + env(safe-area-inset-bottom))}
 .view{display:none}.view.on{display:block}
 .sheet{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 6px 0 var(--line)}
 .btn{border:0;background:var(--sky);color:#fff;border-radius:14px;padding:12px 20px;min-height:48px;font:600 17px Fredoka,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.18)}
-:root .btn{color:light-dark(#fff,#0d1f2b)}
+:root .btn{color:var(--btxt)}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .btn.sec{background:var(--card);color:var(--sky);border:2px solid var(--sky);box-shadow:none}
 .btn.yel{background:var(--yel);color:#3a2b00}
@@ -112,7 +125,7 @@ main{padding:26px 0 70px}
 <li><b>3</b>Na véspera, faz o exame simulado com 1 hora no relógio.</li>
 </ol>
 <div class="stat"><div><b id="sResp">0</b><span>respostas dadas</span></div><div><b id="sPct">–</b><span>de acertos</span></div><div><b id="sErr">0</b><span>erros para rever</span></div></div>
-<div class="row"><button class="btn yel" data-go="exame">Começar exame simulado</button><button class="btn sec" id="revErr">Rever erros</button></div>
+<div class="row"><button class="btn yel" data-go="exame">Começar exame simulado</button><button class="btn sec" id="rnd">Perguntas aleatórias</button><button class="btn sec" id="revErr">Rever erros</button></div>
 </div>
 <h2 style="font-size:24px;margin:30px 0 6px">Progresso por tema</h2>
 <div id="temaList"></div>
@@ -499,18 +512,32 @@ function answerT(btn){
 }
 
 let ex=null,tick=null;
+let exCfg={n:30,min:60,geral:false};
+function pickWeighted(ids,n){
+ const w=ids.map(i=>{const r=st.ans[i];const wt=st.err.includes(i)?3:(!r?2:1);return {i,k:Math.pow(Math.random(),1/wt)}});
+ return w.sort((a,b)=>b.k-a.k).slice(0,n).map(x=>x.i);
+}
 function exStart(){
- const byT={};Q.forEach((q,i)=>{(byT[q[0]]=byT[q[0]]||[]).push(i)});
- let ids=[];Object.values(byT).forEach(a=>ids.push(...shuf(a).slice(0,2)));
- const rest=shuf(Q.map((q,i)=>i).filter(i=>!ids.includes(i)));ids=shuf(ids.concat(rest.slice(0,30-ids.length)));
- ex={ids,ord:ids.map(()=>shuf([0,1,2,3])),pick:ids.map(()=>null),i:0,end:Date.now()+3600e3};
- clearInterval(tick);tick=setInterval(exTime,1000);exDraw();
+ const ok=Q.map((q,i)=>i).filter(i=>exCfg.geral||Q[i][0]!=="geral");
+ const byT={};ok.forEach(i=>{(byT[Q[i][0]]=byT[Q[i][0]]||[]).push(i)});
+ const per=exCfg.n>=30?2:1;
+ let ids=[];Object.values(byT).forEach(a=>ids.push(...pickWeighted(a,per)));
+ ids=shuf(ids).slice(0,exCfg.n);
+ ids=ids.concat(pickWeighted(ok.filter(i=>!ids.includes(i)),exCfg.n-ids.length));
+ ids=shuf(ids);
+ ex={ids,ord:ids.map(()=>shuf([0,1,2,3])),pick:ids.map(()=>null),i:0,end:Date.now()+exCfg.min*60e3};
+ clearInterval(tick);tick=setInterval(exTime,1000);exDraw();window.scrollTo(0,0);
 }
 function exTime(){if(!ex)return;const s=Math.max(0,Math.round((ex.end-Date.now())/1000));const t=$("#tm");if(t){t.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");t.classList.toggle("low",s<300)}if(s===0)exFinish()}
-function exIntro(){ex=null;clearInterval(tick);$("#exameBox").innerHTML=`<div class="sheet"><p style="margin-top:0">30 perguntas de escolha múltipla, de todos os temas, em 60 minutos — o tempo da prova verdadeira. Podes saltar e voltar atrás. No fim tens a nota de 0 a 20 e a correção de cada pergunta.</p><p class="small">Na prova real também pode haver perguntas de resposta escrita: treina-as em "Casos práticos". Abaixo de 9,5 valores, em regra, o candidato é excluído.</p><button class="btn yel" id="exGo">Começar agora</button></div>`}
+function exIntro(){ex=null;clearInterval(tick);
+ const op=[[15,20,"Rápido"],[30,60,"Como a prova"],[45,60,"Puxado"]];
+ $("#exameBox").innerHTML=`<div class="sheet"><p style="margin-top:0">As perguntas são sorteadas de todos os temas e baralhadas, e as respostas também mudam de ordem. Cada exame é diferente. As perguntas que erraste ou ainda não viste saem com mais frequência.</p>
+ <p style="font-weight:800;margin-bottom:8px">Tamanho do exame</p><div class="pick-tema" style="margin-top:0">${op.map(o=>`<button class="chip ${exCfg.n===o[0]?"on":""}" data-size="${o[0]}" data-min="${o[1]}">${o[2]}: ${o[0]} perguntas, ${o[1]} min</button>`).join("")}</div>
+ <div class="pick-tema" style="margin-top:0"><button class="chip ${exCfg.geral?"on":""}" id="exGeral">${exCfg.geral?"Inclui":"Sem"} conhecimentos gerais</button></div>
+ <p class="small">Na prova real também pode haver perguntas de resposta escrita: treina-as em "Casos práticos". Abaixo de 9,5 valores, em regra, o candidato é excluído.</p><button class="btn yel" id="exGo">Começar exame</button></div>`}
 function exDraw(){
  const k=ex.ids[ex.i],q=Q[k];
- $("#exameBox").innerHTML=`<div class="sheet"><div class="qhead"><span class="tag">Pergunta ${ex.i+1} de ${ex.ids.length}</span><span class="timer" id="tm">60:00</span></div><p class="qtext">${q[1]}</p><div class="opts">${ex.ord[ex.i].map((o,j)=>`<button class="opt ${ex.pick[ex.i]===o?"pick":""}" data-xo="${o}"><span class="l">${L[j]}</span><span>${q[2][o]}</span></button>`).join("")}</div><div class="dots">${ex.ids.map((_,j)=>`<button data-jump="${j}" class="${ex.pick[j]!==null?"done":""} ${j===ex.i?"cur":""}" aria-label="Pergunta ${j+1}">${j+1}</button>`).join("")}</div><div class="row"><button class="btn sec" id="exPrev" ${ex.i?"":"disabled"}>Anterior</button><button class="btn sec" id="exNext" ${ex.i<ex.ids.length-1?"":"disabled"}>Seguinte</button><button class="btn yel" id="exEnd">Entregar prova</button></div></div>`;
+ $("#exameBox").innerHTML=`<div class="sheet"><div class="qhead"><span class="tag">Pergunta ${ex.i+1} de ${ex.ids.length}</span><span class="timer" id="tm">--:--</span></div><p class="qtext">${q[1]}</p><div class="opts">${ex.ord[ex.i].map((o,j)=>`<button class="opt ${ex.pick[ex.i]===o?"pick":""}" data-xo="${o}"><span class="l">${L[j]}</span><span>${q[2][o]}</span></button>`).join("")}</div><div class="dots">${ex.ids.map((_,j)=>`<button data-jump="${j}" class="${ex.pick[j]!==null?"done":""} ${j===ex.i?"cur":""}" aria-label="Pergunta ${j+1}">${j+1}</button>`).join("")}</div><div class="row"><button class="btn sec" id="exPrev" ${ex.i?"":"disabled"}>Anterior</button><button class="btn sec" id="exNext" ${ex.i<ex.ids.length-1?"":"disabled"}>Seguinte</button><button class="btn yel" id="exEnd">Entregar prova</button></div></div>`;
  exTime();
 }
 function exFinish(){
@@ -527,7 +554,7 @@ $("#resList").innerHTML=RES.map(r=>`<details><summary><span>${TEMAS[r[0]]}<span 
 try{const d=JSON.parse(localStorage.getItem(LS+"_d")||"{}");document.querySelectorAll("textarea[data-d]").forEach(t=>{t.value=d[t.dataset.d]||""})}catch(e){}
 document.addEventListener("input",e=>{if(e.target.dataset.d===undefined)return;try{const d=JSON.parse(localStorage.getItem(LS+"_d")||"{}");d[e.target.dataset.d]=e.target.value;localStorage.setItem(LS+"_d",JSON.stringify(d))}catch(x){}});
 
-function show(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+function show(v){document.body.classList.toggle("home",v==="inicio");const tb=document.querySelector(`nav button[data-v="${v}"]`);if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:"nearest",inline:"center"});document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
  if(v==="inicio")home();if(v==="treino"){chips();if(!$("#treinoBox").innerHTML)nextQ()}if(v==="exame"&&!ex)exIntro();
  if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);window.scrollTo(0,0)}
 document.addEventListener("click",e=>{
@@ -542,6 +569,9 @@ document.addEventListener("click",e=>{
  else if(b.dataset.o!==undefined)answerT(b);
  else if(b.id==="nx"){nextQ();chips()}
  else if(b.id==="exGo")exStart();
+ else if(b.dataset.size){exCfg.n=+b.dataset.size;exCfg.min=+b.dataset.min;exIntro()}
+ else if(b.id==="exGeral"){exCfg.geral=!exCfg.geral;exIntro()}
+ else if(b.id==="rnd"){sel=new Set(keys);onlyErr=false;pool=[];$("#treinoBox").innerHTML="";show("treino")}
  else if(b.dataset.xo!==undefined){ex.pick[ex.i]=+b.dataset.xo;if(ex.i<ex.ids.length-1)ex.i++;exDraw()}
  else if(b.dataset.jump!==undefined){ex.i=+b.dataset.jump;exDraw()}
  else if(b.id==="exPrev"){ex.i--;exDraw()}

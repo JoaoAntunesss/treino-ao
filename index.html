@@ -6,6 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Treino AO">
 <meta name="theme-color" content="#24463d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <title>Treino para a prova de assistente operacional</title>
 <meta name="claude:search" content="App de estudo para a prova de conhecimentos de assistente operacional (pessoal não docente, ação educativa). Tem resumos da legislação, treino por tema com explicações, exame simulado de uma hora com nota de 0 a 20 e casos práticos com respostas-modelo. Visual de sala de aula: caderno quadriculado, quadro de giz, lápis de cor e blocos de letras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,6 +54,7 @@ body:not(.home) .hero h1{font-size:clamp(20px,4vw,28px)}
 <span class="who">Pessoal não docente · Câmara de Matosinhos</span>
 <h1>Treino para a prova de assistente operacional</h1>
 <p>Prova escrita de 1 hora, sem consulta. Lê os resumos, treina por tema e faz o exame simulado com o relógio a contar.</p>
+<button type="button" id="instBtn" class="instb" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Instalar a app</button>
 </div>
 <svg class="scene" viewBox="0 0 360 220" role="img" aria-label="Sala de aula: blocos de letras, lápis, régua e maçã">
 <defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
@@ -717,6 +721,56 @@ document.addEventListener("click",e=>{
 });
 const start=location.hash.slice(1);show(["inicio","treino","exame","desenv","resumos"].includes(start)?start:"inicio");
 }
+</script>
+<style>
+.instb{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border:0;background:var(--yel);color:#3a2b00;border-radius:14px;padding:11px 18px;min-height:46px;font:600 17px Fredoka,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.25);cursor:pointer}
+.instb[hidden]{display:none}
+body:not(.home) .instb{display:none}
+.imod{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.imod[hidden]{display:none}
+.imod .box{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;padding:20px 20px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:env(safe-area-inset-bottom)}
+.imod h3{margin:0 0 10px;font:600 21px Fredoka,sans-serif}
+.imod ol{margin:0 0 14px;padding-left:22px;line-height:1.55}
+.imod li{margin-bottom:6px}
+.imod .k{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 7px;font-weight:800}
+.imod .note{color:var(--mut);font-size:15px;margin:0 0 14px}
+@media(min-width:600px){.imod{align-items:center}}
+</style>
+<div class="imod" id="instMod" hidden role="dialog" aria-modal="true" aria-labelledby="instT"><div class="box">
+<h3 id="instT">Instalar a app no telemóvel</h3>
+<div id="instBody"></div>
+<button type="button" class="btn" id="instOk" style="width:100%">Percebi</button>
+</div></div>
+<script>
+(function(){
+ const SITE="https://joaoantunesss.github.io/treino-ao/";
+ const btn=document.getElementById("instBtn"),mod=document.getElementById("instMod"),body=document.getElementById("instBody");
+ const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+ const onSite=/github\.io$/.test(location.hostname);
+ const ua=navigator.userAgent;
+ const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ let deferred=null;
+ if(onSite&&"serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+ if(standalone)return;
+ btn.hidden=false;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+ window.addEventListener("appinstalled",()=>{btn.hidden=true;mod.hidden=true});
+ function show(html){body.innerHTML=html;mod.hidden=false;document.getElementById("instOk").focus()}
+ btn.addEventListener("click",async()=>{
+  if(!onSite){show('<p class="note">Esta página está dentro do Claude e não pode ser instalada daqui.</p><ol><li>Abre no navegador do telemóvel o endereço <b>'+SITE.replace("https://","")+'</b></li><li>Carrega outra vez em <b>Instalar a app</b>.</li></ol>');return}
+  if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==="accepted")btn.hidden=true;return}
+  if(ios){
+   const safari=!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+   show((safari?'':'<p class="note">No iPhone funciona melhor no Safari. Se não aparecer a opção, abre este endereço no Safari.</p>')+'<ol><li>Toca no botão <span class="k">Partilhar</span> (o quadrado com a seta para cima, em baixo no ecrã).</li><li>Desce e escolhe <span class="k">Adicionar ao ecrã principal</span>.</li><li>Toca em <span class="k">Adicionar</span>. Aparece o ícone <b>Treino AO</b> junto às outras apps.</li></ol>');
+  }else{
+   show('<ol><li>Abre o menu do navegador <span class="k">&#8942;</span> (canto superior direito).</li><li>Escolhe <span class="k">Instalar app</span> ou <span class="k">Adicionar ao ecrã principal</span>.</li><li>Confirma. Aparece o ícone <b>Treino AO</b> junto às outras apps.</li></ol>');
+  }
+ });
+ const close=()=>{mod.hidden=true;btn.focus()};
+ document.getElementById("instOk").addEventListener("click",close);
+ mod.addEventListener("click",e=>{if(e.target===mod)close()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mod.hidden)close()});
+})();
 </script>
 </body>
 </html>
